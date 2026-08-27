@@ -1,0 +1,44 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && (
+        request.auth.token.role == 'admin' ||
+        request.auth.token.email == 'admin@reckonbot.com'
+      );
+    }
+
+    // Incident frame captures and optical evidence
+    match /incidents/{incidentId}/{allPaths=**} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated() && (
+        request.resource.size < 10 * 1024 * 1024 && // 10MB max per frame capture
+        request.resource.contentType.matches('image/.*')
+      );
+      allow delete: if isAdmin();
+    }
+
+    // Vehicle live inspection snapshot exports
+    match /snapshots/{botId}/{allPaths=**} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated() && request.resource.size < 15 * 1024 * 1024;
+      allow delete: if isAdmin();
+    }
+
+    // Compliance reports and export artifacts
+    match /reports/{allPaths=**} {
+      allow read: if isAuthenticated();
+      allow write, delete: if isAdmin();
+    }
+
+    // Default Deny
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "projects": {
+    "default": "reckonbot"
+  },
+  "targets": {
+    "reckonbot": {
+      "hosting": {
+        "app": [
+          "reckonbot"
+        ]
+      }
+    }
+  }
+}

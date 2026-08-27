@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *, [data-mode="dark"], [data-mode="dark"] *));
+
+@import "../styles/variables.css";
+@import "../styles/animations.css";
+@import "../styles/utilities.css";
+
+/* ═══════════════════════════════════════════════════════════════════
+   ReckonBot V2X — Tailwind v4 CSS-First Theme Configuration
+   Sourced from E:\Projects\Full Stack Project\2026\Spectra\src\styles\base\globals.css
+   ═══════════════════════════════════════════════════════════════════ */
+
+@theme {
+  /* Font Families */
+  --font-sans: var(--font-primary), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-secondary), ui-serif, Georgia, serif;
+
+  /* ── System Colors ── */
+  /* Surfaces */
+  --color-sys-bg-primary: var(--sys-bg-primary);
+  --color-sys-bg-secondary: var(--sys-bg-secondary);
+  --color-sys-bg-tertiary: var(--sys-bg-tertiary);
+  --color-sys-border: var(--sys-border);
+
+  /* Legacy aliases */
+  --color-sys-bg-surface: var(--sys-bg-secondary);
+  --color-sys-bg-elevated: var(--sys-bg-tertiary);
+
+  /* Text */
+  --color-sys-text-primary: var(--sys-text-primary);
+  --color-sys-text-secondary: var(--sys-text-secondary);
+
+  /* Accent */
+  --color-sys-accent: var(--sys-accent);
+  --color-sys-accent-light: var(--sys-accent-light);
+  --color-sys-accent-dark: var(--sys-accent-dark);
+
+  /* Semantic */
+  --color-sys-success: var(--sys-success);
+  --color-sys-error: var(--sys-error);
+  --color-sys-warning: var(--sys-warning);
+  --color-sys-info: var(--sys-info);
+
+  /* Dynamic Canvas Colors */
+  --color-canvas-primary: var(--color-primary);
+  --color-canvas-secondary: var(--color-secondary);
+
+  /* Application Token Aliases */
+  --color-bg-primary: var(--color-bg-primary);
+  --color-bg-secondary: var(--color-bg-secondary);
+  --color-bg-card: var(--color-bg-card);
+  --color-bg-elevated: var(--color-bg-elevated);
+  --color-bg-hover: var(--color-bg-hover);
+  --color-surface-glass: var(--color-surface-glass);
+  --color-surface-glass-hover: var(--color-surface-glass-hover);
+  --color-border-subtle: var(--color-border-subtle);
+  --color-border-default: var(--color-border-default);
+  --color-border-accent: var(--color-border-accent);
+  --color-accent-primary: var(--color-accent-primary);
+  --color-accent-primary-hover: var(--color-accent-primary-hover);
+  --color-accent-secondary: var(--color-accent-secondary);
+  --color-accent-emerald: var(--color-accent-emerald);
+  --color-accent-amber: var(--color-accent-amber);
+  --color-accent-rose: var(--color-accent-rose);
+  --color-status-online: var(--color-status-online);
+  --color-status-warning: var(--color-status-warning);
+  --color-status-danger: var(--color-status-danger);
+  --color-status-info: var(--color-status-info);
+  --color-status-offline: var(--color-status-offline);
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-muted: var(--color-text-muted);
+  --color-text-accent: var(--color-text-accent);
+}
+
+/* ═══════════ Global Base Styles ═══════════ */
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body,
+  #root {
+    position: relative;
+    background: var(--sys-bg-primary);
+    color: var(--sys-text-primary);
+  }
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--gradient-hero);
+  color: var(--sys-text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+a {
+  color: var(--sys-accent);
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--sys-accent-dark);
+}
+
+/* ═══════════ Custom Scrollbar ═══════════ */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--sys-border);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--sys-text-secondary);
+}
+
+/* ═══════════ Text Selection ═══════════ */
+
+::selection {
+  background-color: var(--sys-accent);
+  color: #ffffff;
+}
+
+/* ── Servo Controller Utility Styles (from Spectra globals) ── */
+.servo-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  border-radius: 0.625rem;
+  border: 1px solid var(--sys-border);
+  background: var(--sys-bg-primary);
+  color: var(--sys-text-secondary);
+  transition: all 0.15s;
+  cursor: pointer;
+}
+
+.servo-btn:hover {
+  background: var(--sys-bg-tertiary);
+  color: var(--sys-text-primary);
+}
+
+.servo-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--sys-border);
+  outline: none;
+  cursor: pointer;
+}
+
+.servo-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--sys-accent);
+  border: 2px solid var(--sys-bg-primary);
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.servo-slider:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

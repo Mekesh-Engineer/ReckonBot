@@ -1,0 +1,76 @@
+name: ReckonBot V2X Full-Stack CI/CD
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  # ─────────────────────────────────────────────────────────────
+  # Job 1: Next.js Frontend Typecheck & Build
+  # ─────────────────────────────────────────────────────────────
+  frontend-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Run Next.js Production Build
+        run: npm run build
+
+  # ─────────────────────────────────────────────────────────────
+  # Job 2: Express 5 Backend Typecheck & Lint
+  # ─────────────────────────────────────────────────────────────
+  backend-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Backend Dependencies
+        working-directory: ./backend
+        run: npm ci
+
+      - name: Typecheck Backend TypeScript
+        working-directory: ./backend
+        run: npm run typecheck
+
+  # ─────────────────────────────────────────────────────────────
+  # Job 3: PlatformIO C++ Embedded Firmware Compilation
+  # ─────────────────────────────────────────────────────────────
+  firmware-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install PlatformIO Core
+        run: pip install platformio
+
+      - name: Compile ESP32 Drive Controller Firmware
+        working-directory: ./firmware
+        run: pio run -e esp32_drive
+
+      - name: Compile ESP32-CAM Vision Node Firmware
+        working-directory: ./firmware
+        run: pio run -e esp32_cam

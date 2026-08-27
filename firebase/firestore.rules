@@ -1,0 +1,137 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Global Helper Functions ───────────────────────────────────────────────
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isUser(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && (
+        request.auth.token.role == 'admin' ||
+        request.auth.token.email == 'admin@reckonbot.com'
+      );
+    }
+
+    function isOperator() {
+      return isAuthenticated() && (
+        isAdmin() ||
+        request.auth.token.role == 'operator' ||
+        request.auth.token.email.matches('.*@reckonbot[.]com')
+      );
+    }
+
+    // ── Telemetry Logs Collection (/telemetry/{docId}) ─────────────────────────
+    // Time-series snapshots written via Admin SDK / BullMQ. Read-only for authenticated operators.
+    match /telemetry/{docId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+
+    // ── Safety Incidents & Interventions (/incidents/{incidentId}) ─────────────
+    // Audited auto-brake records, quiet zone breaches, low-battery alarms.
+    match /incidents/{incidentId} {
+      allow read: if isAuthenticated();
+      
+      // Allow creation by authenticated clients or backend with field validation
+      allow create: if isAuthenticated() &&
+        request.resource.data.keys().hasAll(['id', 'botId', 'timestamp', 'type', 'severity', 'description', 'resolved']) &&
+        request.resource.data.type in ['AUTO_BRAKE', 'GEOFENCE_BREACH', 'HORN_SUPPRESSED', 'SIGNAL_LOSS', 'BATTERY_LOW', 'AI_COLLISION_STOP'] &&
+        request.resource.data.severity in ['CRITICAL', 'WARNING', 'INFO'] &&
+        request.resource.data.resolved is bool;
+
+      // Allow updates to resolution fields only; prevent modifying historical incident facts
+      allow update: if isAuthenticated() &&
+        request.resource.data.id == resource.data.id &&
+        request.resource.data.botId == resource.data.botId &&
+        request.resource.data.timestamp == resource.data.timestamp &&
+        request.resource.data.type == resource.data.type &&
+        request.resource.data.severity == resource.data.severity &&
+        request.resource.data.resolved is bool;
+
+      allow delete: if isAdmin();
+    }
+
+    // ── System Audit Events (/events/{eventId}) ────────────────────────────────
+    // Immutable chronological mission audit trail
+    match /events/{eventId} {
+      allow read: if isAuthenticated();
+      
+      allow create: if isAuthenticated() &&
+        request.resource.data.keys().hasAll(['id', 'timestamp', 'category', 'actor', 'action', 'severity']) &&
+        request.resource.data.category in ['COMMAND', 'GEOFENCE', 'SAFETY', 'NETWORK', 'AI_VISION', 'SYSTEM'] &&
+        request.resource.data.severity in ['normal', 'warning', 'critical'];
+
+      allow update: if false; // Immutable audit log
+      allow delete: if isAdmin();
+    }
+
+    // ── Geofence Perimeters (/geofences/{zoneId}) ──────────────────────────────
+    // Operational geofence boundaries and speed limit clamps
+    match /geofences/{zoneId} {
+      allow read: if isAuthenticated();
+      
+      allow create, update: if isAdmin() &&
+        request.resource.data.keys().hasAll(['id', 'name', 'shape', 'speedLimitPWM', 'isQuietZone', 'isRestricted']) &&
+        request.resource.data.speedLimitPWM is int &&
+        request.resource.data.speedLimitPWM >= 0 &&
+        request.resource.data.speedLimitPWM <= 255 &&
+        request.resource.data.isQuietZone is bool &&
+        request.resource.data.isRestricted is bool;
+
+      allow delete: if isAdmin();
+    }
+
+    // ── Fleet Subsystem Health (/nodes/{nodeId}) ───────────────────────────────
+    // Diagnostic node topology (Drive MCU, Vision Node, AI Perception, Gateway)
+    match /nodes/{nodeId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+
+    // ── System & Safety Configurations (/configurations/{botId}) ───────────────
+    // Vehicle-specific calibration thresholds
+    match /configurations/{botId} {
+      allow read: if isAuthenticated();
+      
+      allow write: if isAdmin() &&
+        request.resource.data.keys().hasAll(['botId', 'ultrasonicThresholdCm', 'aiBrakeDistanceM', 'maxGlobalPwm']) &&
+        request.resource.data.ultrasonicThresholdCm is number &&
+        request.resource.data.ultrasonicThresholdCm >= 5 &&
+        request.resource.data.ultrasonicThresholdCm <= 100 &&
+        request.resource.data.aiBrakeDistanceM is number &&
+        request.resource.data.aiBrakeDistanceM >= 0.2 &&
+        request.resource.data.aiBrakeDistanceM <= 3.0 &&
+        request.resource.data.maxGlobalPwm is int &&
+        request.resource.data.maxGlobalPwm >= 50 &&
+        request.resource.data.maxGlobalPwm <= 255;
+    }
+
+    // ── User Profiles & RBAC Metadata (/users/{userId}) ────────────────────────
+    // Operator accounts and profile preferences
+    match /users/{userId} {
+      allow read: if isAuthenticated() && (isUser(userId) || isAdmin());
+      
+      // Users can create/update profile information (name, avatar, theme) but CANNOT escalate their role
+      allow create: if isAuthenticated() && isUser(userId) &&
+        (!('role' in request.resource.data) || request.resource.data.role == 'viewer' || isAdmin());
+
+      allow update: if isAuthenticated() && (
+        isAdmin() ||
+        (isUser(userId) && request.resource.data.role == resource.data.role)
+      );
+
+      allow delete: if isAdmin();
+    }
+
+    // ── Default Deny ───────────────────────────────────────────────────────────
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

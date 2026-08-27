@@ -1,0 +1,216 @@
+/* ═══════════════════════════════════════════════════════════════════
+   ReckonBot V2X — Electric Blue & Cobalt Tech Theme & CSS Variables
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── System Colors: Light Mode (Default) ── */
+:root,
+:root.light,
+[data-mode='light'] {
+  color-scheme: light;
+
+  /* Surfaces: Crisp White & Soft Slate Surfaces */
+  --sys-bg-primary: #ffffff;
+  --sys-bg-secondary: #f8fafc;
+  --sys-bg-tertiary: #f1f5f9;
+  --sys-border: #e2e8f0;
+
+  /* Text: Deep Onyx Black & Slate Secondary */
+  --sys-text-primary: #09090b;
+  --sys-text-secondary: #475569;
+
+  /* Accent (Electric Blue & Cobalt Tech Support) */
+  --sys-accent: #2563eb;       /* Primary Electric Blue */
+  --sys-accent-light: #3b82f6; /* Bright Sapphire */
+  --sys-accent-dark: #1d4ed8;  /* Deep Cobalt */
+
+  /* Semantic Colors */
+  --sys-success: #059669;
+  --sys-error: #dc2626;
+  --sys-warning: #d97706;
+  --sys-info: #2563eb;
+
+  /* Extended Palette */
+  --sys-cyan: #0284c7;
+  --sys-purple: #7c3aed;
+  --sys-amber: #d97706;
+  --sys-orange: #ea580c;
+
+  /* Canvas Theme */
+  --color-primary: #2563eb;
+  --color-secondary: #09090b;
+
+  /* Font Pairings */
+  --font-primary: 'Inter';
+  --font-secondary: 'Inter';
+
+  /* ── Application Aliases (Light Mode) ── */
+  --color-bg-primary: var(--sys-bg-primary);
+  --color-bg-secondary: var(--sys-bg-secondary);
+  --color-bg-tertiary: var(--sys-bg-tertiary);
+  --color-bg-card: var(--sys-bg-primary);
+  --color-bg-elevated: var(--sys-bg-tertiary);
+  --color-bg-hover: var(--sys-bg-tertiary);
+
+  --color-surface-glass: var(--sys-bg-secondary);
+  --color-surface-glass-hover: var(--sys-bg-tertiary);
+
+  --color-border-subtle: var(--sys-border);
+  --color-border-default: var(--sys-border);
+  --color-border-accent: var(--sys-accent);
+
+  --color-accent-primary: var(--sys-accent);
+  --color-accent-primary-hover: var(--sys-accent-light);
+  --color-accent-secondary: var(--sys-info);
+  --color-accent-emerald: var(--sys-success);
+  --color-accent-amber: var(--sys-warning);
+  --color-accent-rose: var(--sys-error);
+  --color-accent-violet: var(--sys-purple);
+  --color-accent-cyan: var(--sys-cyan);
+  --color-accent-orange: var(--sys-orange);
+
+  --color-status-online: var(--sys-success);
+  --color-status-warning: var(--sys-warning);
+  --color-status-danger: var(--sys-error);
+  --color-status-info: var(--sys-info);
+  --color-status-offline: var(--sys-text-secondary);
+
+  --color-text-primary: var(--sys-text-primary);
+  --color-text-secondary: var(--sys-text-secondary);
+  --color-text-muted: var(--sys-text-secondary);
+  --color-text-accent: var(--sys-accent);
+
+  --gradient-hero: linear-gradient(135deg, #ffffff 0%, #f8fafc 50%, #f1f5f9 100%);
+  --gradient-card: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  --gradient-accent: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  --gradient-danger: linear-gradient(135deg, #dc2626 0%, #7f1d1d 100%);
+  --gradient-success: linear-gradient(135deg, #059669 0%, #047857 100%);
+
+  --shadow-sm: 0 1px 2px rgba(9, 9, 11, 0.05);
+  --shadow-md: 0 4px 12px rgba(9, 9, 11, 0.08);
+  --shadow-lg: 0 8px 32px rgba(9, 9, 11, 0.12);
+  --shadow-glow-blue: 0 0 20px rgba(37, 99, 235, 0.3);
+  --shadow-glow-red: 0 0 24px rgba(37, 99, 235, 0.35);
+  --shadow-glow-emerald: 0 0 20px rgba(5, 150, 105, 0.2);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-spring: 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --z-base: 0;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sidebar: 300;
+  --z-header: 400;
+  --z-modal: 500;
+  --z-toast: 600;
+  --z-emergency: 999;
+
+  --font-display: var(--font-primary), 'SF Pro Display', system-ui, sans-serif;
+  --font-body: var(--font-primary), 'SF Pro Text', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+}
+
+/* ── System Colors: Dark Mode (Obsidian Command Cockpit & Electric Blue) ── */
+:root.dark,
+.dark,
+[data-mode='dark'] {
+  color-scheme: dark;
+
+  /* Surfaces: Pure Pitch Black & Zinc Obsidian Cards */
+  --sys-bg-primary: #000000;
+  --sys-bg-secondary: #09090b;
+  --sys-bg-tertiary: #18181b;
+  --sys-border: #27272a;
+
+  /* Text: Pure Crisp White & Cool Silver */
+  --sys-text-primary: #ffffff;
+  --sys-text-secondary: #a1a1aa;
+
+  /* Accent: High-Contrast Electric Blue & Neon Sky */
+  --sys-accent: #3b82f6;       /* Vibrant Electric Blue */
+  --sys-accent-light: #60a5fa; /* Neon Sky Blue */
+  --sys-accent-dark: #2563eb;  /* Deep Blue */
+
+  /* Semantic Colors */
+  --sys-success: #10b981;
+  --sys-error: #ef4444;
+  --sys-warning: #f59e0b;
+  --sys-info: #3b82f6;
+
+  /* Extended Palette */
+  --sys-cyan: #38bdf8;
+  --sys-purple: #a78bfa;
+  --sys-amber: #fbbf24;
+  --sys-orange: #fb923c;
+
+  /* Canvas Theme */
+  --color-primary: #3b82f6;
+  --color-secondary: #ffffff;
+
+  /* ── Application Aliases (Dark Mode) ── */
+  --color-bg-primary: var(--sys-bg-primary);
+  --color-bg-secondary: var(--sys-bg-secondary);
+  --color-bg-tertiary: var(--sys-bg-tertiary);
+  --color-bg-card: var(--sys-bg-secondary);
+  --color-bg-elevated: var(--sys-bg-tertiary);
+  --color-bg-hover: var(--sys-bg-tertiary);
+
+  --color-surface-glass: var(--sys-bg-secondary);
+  --color-surface-glass-hover: var(--sys-bg-tertiary);
+
+  --color-border-subtle: var(--sys-border);
+  --color-border-default: var(--sys-border);
+  --color-border-accent: var(--sys-accent);
+
+  --color-accent-primary: var(--sys-accent);
+  --color-accent-primary-hover: var(--sys-accent-light);
+  --color-accent-secondary: var(--sys-info);
+  --color-accent-emerald: var(--sys-success);
+  --color-accent-amber: var(--sys-warning);
+  --color-accent-rose: var(--sys-error);
+  --color-accent-violet: var(--sys-purple);
+  --color-accent-cyan: var(--sys-cyan);
+  --color-accent-orange: var(--sys-orange);
+
+  --color-status-online: var(--sys-success);
+  --color-status-warning: var(--sys-warning);
+  --color-status-danger: var(--sys-error);
+  --color-status-info: var(--sys-info);
+  --color-status-offline: var(--sys-text-secondary);
+
+  --color-text-primary: var(--sys-text-primary);
+  --color-text-secondary: var(--sys-text-secondary);
+  --color-text-muted: var(--sys-text-secondary);
+  --color-text-accent: var(--sys-accent);
+
+  --gradient-hero: linear-gradient(135deg, #000000 0%, #09090b 50%, #18181b 100%);
+  --gradient-card: linear-gradient(135deg, #09090b 0%, #18181b 100%);
+  --gradient-accent: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  --gradient-danger: linear-gradient(135deg, #ef4444 0%, #991b1b 100%);
+  --gradient-success: linear-gradient(135deg, #10b981 0%, #059669 100%);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.6);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.8);
+  --shadow-glow-blue: 0 0 20px rgba(59, 130, 246, 0.35);
+  --shadow-glow-red: 0 0 25px rgba(59, 130, 246, 0.45);
+  --shadow-glow-emerald: 0 0 20px rgba(16, 185, 129, 0.25);
+}
+
+/* ── Canvas Mode Overrides ── */
+[data-theme='light'] {
+  --color-canvas-bg: #ffffff;
+  --color-canvas-text: #09090b;
+}
+
+[data-theme='dark'] {
+  --color-canvas-bg: #000000;
+  --color-canvas-text: #ffffff;
+}

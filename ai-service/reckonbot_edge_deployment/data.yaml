@@ -1,0 +1,12 @@
+path: /kaggle/working/dataset_6class
+train: train/images
+val: valid/images
+test: test/images
+nc: 6
+names:
+  0: female
+  1: male
+  2: table
+  3: door
+  4: box
+  5: damaged_box
