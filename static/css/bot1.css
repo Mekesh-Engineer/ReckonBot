@@ -1,0 +1,500 @@
+/* ===========================
+   Bot 1 Surveillance Dashboard
+   =========================== */
+
+/* Panel Base */
+.bot1-surv .panel {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.bot1-surv .panel:hover {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    border-color: var(--accent-color);
+}
+
+.bot1-surv .panel-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+}
+
+/* Mode Toggle */
+.bot1-surv .mode-toggle {
+    display: flex;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+.bot1-surv .mode-toggle button {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: var(--bg-tertiary);
+    color: var(--text-muted);
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.bot1-surv .mode-toggle button.active {
+    background: var(--accent-color);
+    color: white;
+}
+
+.bot1-surv .mode-toggle button:hover:not(.active) {
+    background: var(--bg-secondary);
+    color: var(--text-color);
+}
+
+/* Connection Button */
+.bot1-surv .connection-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.85rem;
+    border-radius: var(--radius-full);
+    font-size: 0.75rem;
+    font-weight: 600;
+    border: 1px solid var(--border-color);
+    background: var(--bg-tertiary);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.bot1-surv .connection-btn .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--error);
+    transition: background 0.3s;
+}
+
+.bot1-surv .connection-btn.connected .status-dot {
+    background: var(--success);
+    box-shadow: 0 0 8px rgba(93, 214, 132, 0.5);
+}
+
+.bot1-surv .connection-btn.connected {
+    border-color: rgba(93, 214, 132, 0.4);
+    color: var(--success);
+}
+
+/* Clock Shell */
+.bot1-surv .clock-shell {
+    padding: 0.35rem 0.7rem;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--text-muted);
+}
+
+/* Tooltip */
+.bot1-surv .tooltip-trigger {
+    position: relative;
+}
+
+.bot1-surv .tooltip-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 0.5rem;
+    padding: 0.4rem 0.75rem;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    box-shadow: var(--shadow-md);
+    z-index: 10;
+}
+
+.bot1-surv .tooltip-trigger:hover .tooltip-content {
+    display: block;
+}
+
+/* Video Container */
+.bot1-surv .video-container {
+    position: relative;
+    background: #000;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+}
+
+.bot1-surv .video-stream {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.bot1-surv .stream-overlay {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.bot1-surv .overlay-line {
+    padding: 0.2rem 0.5rem;
+    background: rgba(0, 0, 0, 0.65);
+    border-radius: var(--radius-xs);
+    color: #fff;
+}
+
+.bot1-surv .stream-loader {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.8);
+    gap: 1rem;
+}
+
+.bot1-surv .spinner {
+    width: 36px;
+    height: 36px;
+    border: 3px solid rgba(255, 255, 255, 0.15);
+    border-top-color: var(--accent-color);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.bot1-surv .loader-text {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* Alert Badges */
+.bot1-surv .alert-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-full);
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.bot1-surv .alert-badge.live {
+    background: rgba(239, 68, 68, 0.15);
+    color: var(--error);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.bot1-surv .alert-badge.recording {
+    background: rgba(239, 68, 68, 0.2);
+    color: var(--error);
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+.bot1-surv .live-dot {
+    font-size: 6px;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* Video Controls */
+.bot1-surv .video-control-btn {
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-color);
+    background: var(--bg-tertiary);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.85rem;
+}
+
+.bot1-surv .video-control-btn:hover {
+    background: var(--accent-color);
+    color: white;
+    border-color: var(--accent-color);
+}
+
+.bot1-surv .quality-select {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.75rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-color);
+    background: var(--bg-tertiary);
+    color: var(--text-color);
+    cursor: pointer;
+}
+
+.bot1-surv .rec-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-color);
+    background: var(--bg-tertiary);
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.bot1-surv .rec-btn:hover,
+.bot1-surv .rec-btn[aria-pressed="true"] {
+    background: var(--error);
+    color: white;
+    border-color: var(--error);
+}
+
+/* Distance Bar */
+.bot1-surv .distance-bar {
+    height: 2rem;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    position: relative;
+}
+
+.bot1-surv .distance-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-color), var(--brand-accent));
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: white;
+    min-width: 3rem;
+    transition: width 0.5s ease;
+    width: 50%;
+}
+
+/* Servo Gauge */
+.bot1-surv .servo-gauge {
+    display: flex;
+    justify-content: center;
+    padding: 0.75rem 0;
+}
+
+.bot1-surv .gauge-circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: conic-gradient(
+        var(--accent-color) 0deg,
+        var(--accent-color) 180deg,
+        var(--bg-tertiary) 180deg
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.5s;
+}
+
+.bot1-surv .gauge-inner {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: var(--bg-primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.bot1-surv .gauge-value {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.bot1-surv .gauge-meta {
+    font-size: 0.6rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+/* Climate Values */
+.bot1-surv .climate-value {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin: 0.25rem 0;
+}
+
+.bot1-surv .climate-value.warning {
+    color: var(--warning);
+}
+
+.bot1-surv .climate-value.danger {
+    color: var(--error);
+}
+
+.bot1-surv .climate-meta {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+/* Control Modes */
+.bot1-surv .control-modes {
+    display: flex;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+.bot1-surv .control-modes button {
+    flex: 1;
+    padding: 0.4rem 0.5rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    background: var(--bg-tertiary);
+    color: var(--text-muted);
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+}
+
+.bot1-surv .control-modes button.active {
+    background: var(--accent-color);
+    color: white;
+}
+
+.bot1-surv .control-modes button:hover:not(.active) {
+    background: var(--bg-secondary);
+    color: var(--text-color);
+}
+
+/* Buzzer Toggle */
+.bot1-surv .buzzer-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    background: var(--bg-tertiary);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.bot1-surv .buzzer-toggle:hover {
+    border-color: var(--accent-color);
+}
+
+/* Activity Log */
+.bot1-surv .activity-log {
+    max-height: 12rem;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-primary) transparent;
+}
+
+/* Export Buttons */
+.bot1-surv .export-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.5rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-color);
+    background: var(--bg-tertiary);
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.bot1-surv .export-btn:hover {
+    background: var(--accent-color);
+    color: white;
+    border-color: var(--accent-color);
+}
+
+/* Analytics */
+.bot1-surv .analytics-range {
+    padding: 0.3rem 0.6rem;
+    font-size: 0.7rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-color);
+    background: var(--bg-tertiary);
+    color: var(--text-color);
+    cursor: pointer;
+}
+
+.bot1-surv .chart-shell {
+    position: relative;
+    height: 250px;
+}
+
+/* Communication Log */
+.bot1-surv .comm-log {
+    max-height: 280px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-primary) transparent;
+}
+
+.bot1-surv .comm-log table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.75rem;
+}
+
+.bot1-surv .comm-log th {
+    text-align: left;
+    padding: 0.5rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border-color);
+    text-transform: uppercase;
+    font-size: 0.65rem;
+    letter-spacing: 0.04em;
+}
+
+.bot1-surv .comm-log td {
+    padding: 0.4rem 0.5rem;
+    border-bottom: 1px solid var(--border-secondary);
+    color: var(--text-body);
+}
+
+.bot1-surv .comm-log tr:hover td {
+    background: var(--bg-tertiary);
+}

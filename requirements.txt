@@ -1,0 +1,11 @@
+# ==========================================
+# ReckonBot - Backend Requirements
+# ==========================================
+
+# --- Core Web Framework ---
+Flask==3.0.0
+gunicorn==21.2.0
+
+# --- Integrations & Utilities ---
+requests==2.31.0          # For backend camera proxy streaming
+python-dotenv==1.0.1      # For secure .env variable loading
