@@ -23,7 +23,7 @@ COPY scripts/ ./scripts/
 
 ENV PYTHONUNBUFFERED=1
 ENV PORT=8000
-ENV MODEL_PATH=/app/app/models/ReckonBot.pt
+ENV MODEL_PATH=/app/app/models/reckonbot_edge_deployment/ReckonBot-V2.pt
 ENV MODEL_DEVICE=cpu
 
 EXPOSE 8000

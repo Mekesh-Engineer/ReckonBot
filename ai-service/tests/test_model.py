@@ -22,10 +22,11 @@ def test_class_registry_completeness():
 
 
 def test_model_manager_initialization():
-    """Verifies that ModelManager loads ReckonBot.pt properly and extracts metadata."""
+    """Verifies that ModelManager loads ReckonBot-V2.pt properly and extracts metadata."""
     success = model_manager.initialize()
     assert success is True
     assert model_manager.is_loaded is True
+    assert model_manager.model_name == "ReckonBot-V2.pt"
     assert len(model_manager.classes) == 6
     assert "damaged_box" in model_manager.classes
     assert "box" in model_manager.classes
@@ -35,6 +36,7 @@ def test_model_manager_initialization():
 def test_model_metadata_export():
     """Verifies that get_metadata produces valid Pydantic model representation."""
     meta = model_manager.get_metadata()
+    assert meta.model_name == "ReckonBot-V2.pt"
     assert meta.classes_count == 6
     assert meta.architecture == "YOLOv8s"
     assert meta.framework == "ultralytics"

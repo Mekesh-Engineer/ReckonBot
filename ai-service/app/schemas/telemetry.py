@@ -31,6 +31,6 @@ class AITelemetryPayload(BaseModel):
     nearest_obstacle_m: Optional[float] = Field(None, description="Distance to closest detected object")
     ai_status: str = Field("HEALTHY", description="AI service operational health")
     camera_connected: bool = Field(False, description="ESP32-CAM stream connection status")
-    model_name: str = Field("ReckonBot.pt", description="Active model file name")
+    model_name: str = Field("ReckonBot-V2.pt", description="Active model file name")
     latest_decision: Optional[Dict[str, Any]] = Field(None, description="Latest autonomous navigation directive")
     spatial_sectors: Optional[Dict[str, Any]] = Field(None, description="3-sector spatial clearance summary")

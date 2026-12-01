@@ -122,7 +122,7 @@ export class AIController {
         detection: {
           state: currentDetectionState,
           isDetecting: isDetectingActive,
-          model: aiModelRegistry.getActiveModel()?.name || 'ReckonBot.pt',
+          model: aiModelRegistry.getActiveModel()?.name || 'ReckonBot-V2.pt',
           timestamp: Date.now(),
         },
       });
@@ -153,7 +153,7 @@ export class AIController {
         detection: {
           state: currentDetectionState,
           isDetecting: isDetectingActive,
-          model: aiModelRegistry.getActiveModel()?.name || 'ReckonBot.pt',
+          model: aiModelRegistry.getActiveModel()?.name || 'ReckonBot-V2.pt',
           timestamp: Date.now(),
         },
       });
@@ -182,7 +182,7 @@ export class AIController {
         detection: {
           state: currentDetectionState,
           isDetecting: isDetectingActive,
-          model: aiModelRegistry.getActiveModel()?.name || 'ReckonBot.pt',
+          model: aiModelRegistry.getActiveModel()?.name || 'ReckonBot-V2.pt',
           timestamp: Date.now(),
         },
       });
@@ -213,7 +213,7 @@ export class AIController {
         detection: {
           state: currentDetectionState,
           isDetecting: isDetectingActive,
-          model: aiModelRegistry.getActiveModel()?.name || 'ReckonBot.pt',
+          model: aiModelRegistry.getActiveModel()?.name || 'ReckonBot-V2.pt',
           timestamp: Date.now(),
         },
       });
@@ -243,7 +243,7 @@ export class AIController {
     res.status(200).json({
       state: currentDetectionState,
       isDetecting: isDetectingActive,
-      model: aiModelRegistry.getActiveModel()?.name || 'ReckonBot.pt',
+      model: aiModelRegistry.getActiveModel()?.name || 'ReckonBot-V2.pt',
       fps: isDetectingActive ? 28.5 : 0,
       inferenceLatencyMs: isDetectingActive ? 16.5 : 0,
       framesProcessed: totalFramesProcessed,

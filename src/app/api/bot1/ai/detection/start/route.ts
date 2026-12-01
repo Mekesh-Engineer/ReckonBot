@@ -37,7 +37,7 @@ export async function POST() {
     detection: {
       state: 'RUNNING',
       isDetecting: true,
-      model: 'ReckonBot.pt',
+      model: 'ReckonBot-V2.pt',
       timestamp: Date.now(),
     },
   });

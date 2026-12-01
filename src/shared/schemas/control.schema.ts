@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 export const ControlModeSchema = z.enum(['AUTOMATIC', 'MANUAL']);
 
-export const ControlSourceSchema = z.enum(['AI', 'BLUETOOTH', 'SYSTEM']);
+export const ControlSourceSchema = z.enum(['AI', 'WIFI', 'BLUETOOTH', 'SYSTEM']);
 
 export const ControlCommandSchema = z.enum([
   'FORWARD',

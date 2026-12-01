@@ -6,7 +6,7 @@ Production-grade Computer Vision and AI Perception Engine for the **ReckonBot V2
 
 ## 🎯 System Architecture Overview
 
-The ReckonBot AI Engine is a high-throughput, decoupled microservice that integrates the custom-trained YOLOv8s object detection model (`ReckonBot.pt`), monocular pinhole geometric depth estimation, multi-object temporal tracking, and multi-sensor safety evaluation.
+The ReckonBot AI Engine is a high-throughput, decoupled microservice that integrates the custom-trained YOLOv8s object detection model (`ReckonBot-V2.pt`), monocular pinhole geometric depth estimation, multi-object temporal tracking, and multi-sensor safety evaluation.
 
 ```
 ┌─────────────────┐       Raw MJPEG (640x480)       ┌──────────────────────────────┐
@@ -20,7 +20,7 @@ The ReckonBot AI Engine is a high-throughput, decoupled microservice that integr
                                                                    │
                                                                    ▼
 ┌──────────────────────────────┐                    ┌──────────────────────────────┐
-│  ReckonBot.pt (YOLOv8s)      │ ─────────────────> │   Inference Engine (PyTorch) │
+│  ReckonBot-V2.pt (YOLOv8s)   │ ─────────────────> │   Inference Engine (PyTorch) │
 └──────────────────────────────┘                    └──────────────┬───────────────┘
                                                                    │
                                                                    ▼
@@ -52,7 +52,7 @@ The ReckonBot AI Engine is a high-throughput, decoupled microservice that integr
 
 ## 🏷️ Verified Model Taxonomy (6 Classes)
 
-The engine uses the trained YOLOv8s weights at `app/models/ReckonBot.pt` (11.14M parameters) with the exact class registry:
+The engine uses the trained YOLOv8s weights at `app/models/reckonbot_edge_deployment/ReckonBot-V2.pt` (11.14M parameters) with the exact class registry:
 
 | Class ID | Class Label | Display Name | Semantic Category | Height Prior ($H$) | Default Severity | Safety Policy |
 |:---:|:---|:---|:---|:---:|:---:|:---|

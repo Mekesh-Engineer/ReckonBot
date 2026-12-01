@@ -30,34 +30,44 @@ export interface GeofenceEvaluation {
 
 export const ACTIVE_GEOFENCE_ZONES: GeofenceZone[] = [
   {
-    id: 'zone-01',
-    name: 'KEC Academic Quiet Zone (EEE/EIE)',
-    shape: { type: 'circle', center: { lat: 11.274361, lng: 77.607455 }, radiusM: 70 },
+    id: 'zone-1',
+    name: 'KEC EEE & EIE Department',
+    shape: { type: 'circle', center: { lat: 11.27433137163663, lng: 77.60776507670889 }, radiusM: 70 },
     type: 'speed_clamp',
     speedLimitPWM: 100,
     isQuietZone: true,
     color: '#fbbf24', // Amber
-    description: 'Acoustic horn muted & PWM clamped to 100 max in academic block',
+    description: 'Academic quiet zone & 100 PWM speed clamp',
   },
   {
-    id: 'zone-02',
-    name: 'KEC High-Voltage Lab Safety Perimeter',
-    shape: { type: 'circle', center: { lat: 11.273600, lng: 77.606800 }, radiusM: 60 },
+    id: 'zone-2',
+    name: 'KEC IT Park & Kongu TBI Centre',
+    shape: { type: 'circle', center: { lat: 11.27358246213858, lng: 77.60712068618346 }, radiusM: 60 },
+    type: 'speed_clamp',
+    speedLimitPWM: 120,
+    isQuietZone: false,
+    color: '#38bdf8', // Sky Blue
+    description: 'Technology Business Incubator active perimeter (120 PWM)',
+  },
+  {
+    id: 'zone-3',
+    name: 'Kongu Bus Stand',
+    shape: { type: 'circle', center: { lat: 11.273336035444302, lng: 77.60783613039241 }, radiusM: 50 },
+    type: 'speed_clamp',
+    speedLimitPWM: 80,
+    isQuietZone: false,
+    color: '#f97316', // Orange
+    description: 'High-density transit zone (80 PWM speed clamp)',
+  },
+  {
+    id: 'zone-4',
+    name: 'KVITT Trust Building',
+    shape: { type: 'circle', center: { lat: 11.273800223997624, lng: 77.60768977182664 }, radiusM: 45 },
     type: 'restricted_stop',
     speedLimitPWM: 0,
-    isQuietZone: false,
+    isQuietZone: true,
     color: '#ef4444', // Red
-    description: 'Hazardous testing zone — Auto E-Stop cutoff enforced',
-  },
-  {
-    id: 'zone-03',
-    name: 'KEC North Robotics Depot Yard',
-    shape: { type: 'circle', center: { lat: 11.275200, lng: 77.608200 }, radiusM: 50 },
-    type: 'depot',
-    speedLimitPWM: 150,
-    isQuietZone: false,
-    color: '#a855f7', // Purple
-    description: 'Designated docking & battery charging perimeter',
+    description: 'Administrative Trust Perimeter — Quiet Zone & Zero Speed',
   },
 ];
 

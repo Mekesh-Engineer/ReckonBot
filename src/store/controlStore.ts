@@ -80,7 +80,7 @@ let cachedBtCharacteristic: any = null;
 
 export const useControlStore = create<ControlState>((set, get) => ({
   mode: 'MANUAL',
-  activeController: 'BLUETOOTH_CONTROLLER',
+  activeController: 'WIFI_CONTROLLER',
   isSwitchingMode: false,
   arbitrationError: null,
   isEmergencyStopped: false,
@@ -136,7 +136,7 @@ export const useControlStore = create<ControlState>((set, get) => ({
       const data = await res.json();
       const updatedMode: ControlMode = data.mode || newMode;
       const updatedController: ActiveControllerType =
-        data.activeController || (updatedMode === 'AUTOMATIC' ? 'AI_AUTOPILOT' : 'BLUETOOTH_CONTROLLER');
+        data.activeController || (updatedMode === 'AUTOMATIC' ? 'AI_AUTOPILOT' : 'WIFI_CONTROLLER');
 
       set({
         mode: updatedMode,
@@ -163,19 +163,19 @@ export const useControlStore = create<ControlState>((set, get) => ({
 
   dispatchCommand: async (cmd: ControlCommand, pwm?: number, sourceOverride?: ControlSource) => {
     const currentMode = get().mode;
-    const source: ControlSource = sourceOverride || (currentMode === 'AUTOMATIC' ? 'AI' : 'BLUETOOTH');
+    const source: ControlSource = sourceOverride || (currentMode === 'AUTOMATIC' ? 'AI' : 'WIFI');
 
     // Client-side quick arbitration pre-check (except for emergency stop)
     if (cmd !== 'STOP') {
-      if (currentMode === 'AUTOMATIC' && source === 'BLUETOOTH') {
+      if (currentMode === 'AUTOMATIC' && (source === 'WIFI' || source === 'BLUETOOTH')) {
         set({
-          arbitrationError: 'Manual Bluetooth commands are locked out while Automatic (AI) mode is active.',
+          arbitrationError: 'Manual Wi-Fi commands are locked out while Automatic (AI) mode is active.',
         });
         return false;
       }
       if (currentMode === 'MANUAL' && source === 'AI') {
         set({
-          arbitrationError: 'AI Autopilot commands are locked out while Manual (Bluetooth) mode is active.',
+          arbitrationError: 'AI Autopilot commands are locked out while Manual (Wi-Fi) mode is active.',
         });
         return false;
       }

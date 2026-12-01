@@ -48,10 +48,18 @@ class ModelManager:
 
     def _resolve_model_path(self, path_str: str) -> str:
         """Finds the model file across multiple candidate directory roots."""
+        base_name = os.path.basename(path_str)
         candidates = [
             path_str,
             os.path.join(os.getcwd(), path_str),
-            os.path.join(os.path.dirname(__file__), "..", "models", os.path.basename(path_str)),
+            os.path.join(os.path.dirname(__file__), "..", "models", "reckonbot_edge_deployment", base_name),
+            os.path.join(os.path.dirname(__file__), "..", "models", "reckonbot_edge_deployment", "ReckonBot-V2.pt"),
+            os.path.join(os.path.dirname(__file__), "..", "models", base_name),
+            os.path.join(os.path.dirname(__file__), "..", "models", "ReckonBot-V2.pt"),
+            os.path.join(os.path.dirname(__file__), "..", "..", "app", "models", "reckonbot_edge_deployment", "ReckonBot-V2.pt"),
+            os.path.join(os.getcwd(), "ai-service", "app", "models", "reckonbot_edge_deployment", "ReckonBot-V2.pt"),
+            os.path.join(os.getcwd(), "app", "models", "reckonbot_edge_deployment", "ReckonBot-V2.pt"),
+            # Backward-compatibility fallbacks
             os.path.join(os.path.dirname(__file__), "..", "models", "ReckonBot.pt"),
             os.path.join(os.path.dirname(__file__), "..", "..", "app", "models", "ReckonBot.pt"),
             os.path.join(os.getcwd(), "ai-service", "app", "models", "ReckonBot.pt"),
@@ -140,7 +148,7 @@ class ModelManager:
     def get_metadata(self) -> ModelMetadata:
         """Returns structured metadata describing the loaded model."""
         return ModelMetadata(
-            model_name=self.model_name or "ReckonBot.pt",
+            model_name=self.model_name or "ReckonBot-V2.pt",
             model_path=self.active_model_path,
             framework=settings.MODEL_BACKEND,
             architecture=self.architecture,

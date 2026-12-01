@@ -59,8 +59,9 @@ def train_model(
     print("\n[✓] Exporting deployment formats (ONNX)...")
     model.export(format="onnx", imgsz=imgsz, dynamic=True)
 
-    print("\n✨ Output model saved to: runs/detect/{run_name}/weights/best.pt")
-    print("   Copy this to ai-service/app/models/ReckonBot.pt for deployment.")
+    print(f"\n✨ Output model saved to: runs/detect/{run_name}/weights/best.pt")
+    print("   Copy this to ai-service/app/models/reckonbot_edge_deployment/ReckonBot-V2.pt for deployment.")
+    print("=" * 70)
 
 
 if __name__ == "__main__":

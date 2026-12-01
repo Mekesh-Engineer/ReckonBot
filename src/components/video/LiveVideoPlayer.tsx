@@ -186,7 +186,7 @@ export function LiveVideoPlayer({
                 detections: data.detections,
                 fps: 28.5,
                 inferenceLatencyMs: 16.5,
-                modelVersion: 'ReckonBot.pt',
+                modelVersion: 'ReckonBot-V2.pt',
               });
             }
           }
@@ -208,7 +208,7 @@ export function LiveVideoPlayer({
                 detections: data.detections,
                 fps: data.fps || 28.5,
                 inferenceLatencyMs: data.latencyMs || 18.0,
-                modelVersion: 'ReckonBot.pt',
+                modelVersion: 'ReckonBot-V2.pt',
               });
             }
           }
@@ -507,7 +507,7 @@ export function LiveVideoPlayer({
           </span>
         </div>
         <span className="text-purple-400 font-semibold">
-          MODEL: ReckonBot.pt (YOLOv8s) • AI DETECTION: {detectionState}
+          MODEL: ReckonBot-V2.pt (YOLOv8s) • AI DETECTION: {detectionState}
         </span>
       </div>
     </div>

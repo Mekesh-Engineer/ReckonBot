@@ -1,17 +1,17 @@
 # =========================================================================================
 # 🏷️ ReckonBot V2X — YOLOv8 Dataset Configuration & Class Taxonomy
 # =========================================================================================
-# Matching trained model: ai-service/app/models/ReckonBot.pt (YOLOv8s)
+# Matching trained model: ai-service/app/models/ReckonBot-V2.pt (YOLOv8s)
 
 path: ./dataset        # Dataset root directory (or /content/dataset in Google Colab)
-train: images/train    # Training images relative to 'path'
-val: images/val        # Validation images relative to 'path'
-test: images/test      # Optional test images
+train: train/images    # Training images relative to 'path'
+val: valid/images      # Validation images relative to 'path'
+test: test/images      # Optional test images
 
-# Number of classes (exact match to ReckonBot.pt)
+# Number of classes (exact match to ReckonBot-V2.pt)
 nc: 6
 
-# Class Names Taxonomy matching ReckonBot Perception Subsystem & ReckonBot.pt weights
+# Class Names Taxonomy matching ReckonBot Perception Subsystem & ReckonBot-V2.pt weights
 names:
   0: female
   1: male

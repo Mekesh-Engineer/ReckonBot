@@ -1,6 +1,6 @@
 """
 Semantic Class Registry for ReckonBot AI Engine.
-Reflects the exact 6 classes trained in ReckonBot.pt:
+Reflects the exact 6 classes trained in ReckonBot-V2.pt:
   0: female
   1: male
   2: table
@@ -25,7 +25,7 @@ class ClassMetadata(BaseModel):
     safety_policy: str  # speed_restrict, avoidance, info, emergency_stop
 
 
-# Exact Class Registry for ReckonBot.pt
+# Exact Class Registry for ReckonBot-V2.pt
 CLASS_REGISTRY: Dict[str, ClassMetadata] = {
     "female": ClassMetadata(
         class_id=0,

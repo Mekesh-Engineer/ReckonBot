@@ -93,7 +93,7 @@ export const useVideoStore = create<VideoState>((set, get) => ({
   detectionState: 'RUNNING',
   isDetecting: true,
   framesProcessed: 0,
-  activeModelName: 'ReckonBot.pt',
+  activeModelName: 'ReckonBot-V2.pt',
 
   setCameraSource: (cameraSource) =>
     set({

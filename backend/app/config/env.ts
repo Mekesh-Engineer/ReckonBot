@@ -33,7 +33,7 @@ const envSchema = z.object({
 
   // ESP32 Edge Device Networking
   DEVICE_API_KEY: z.string().min(4).default('reckonbot-secret-key-2026'),
-  ESP32_DRIVE_IP: z.string().default('10.15.190.91'),
+  ESP32_DRIVE_IP: z.string().default('10.105.234.166'),
   ESP32_DRIVE_PORT: z.coerce.number().default(80),
   ESP32_CAM_IP: z.string().default('10.15.190.221'),
   ESP32_CAM_PORT: z.coerce.number().default(81),

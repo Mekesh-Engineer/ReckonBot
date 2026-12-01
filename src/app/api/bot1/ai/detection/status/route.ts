@@ -32,7 +32,7 @@ export async function GET() {
   return NextResponse.json({
     state: 'IDLE',
     isDetecting: false,
-    model: 'ReckonBot.pt',
+    model: 'ReckonBot-V2.pt',
     fps: 0,
     inferenceLatencyMs: 0,
     framesProcessed: 0,

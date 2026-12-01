@@ -23,7 +23,7 @@ class Settings(BaseSettings):
 
     # Model Configuration
     # Resolved relative to workspace or absolute
-    MODEL_PATH: str = "app/models/ReckonBot.pt"
+    MODEL_PATH: str = "app/models/reckonbot_edge_deployment/ReckonBot-V2.pt"
     MODEL_BACKEND: str = "ultralytics"  # ultralytics, onnx, tensorrt
     MODEL_DEVICE: str = "auto"  # auto, cuda, cpu
     IMAGE_SIZE: int = 640

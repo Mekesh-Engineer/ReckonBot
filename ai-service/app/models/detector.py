@@ -22,9 +22,18 @@ class ObjectDetector:
         self.load_model()
 
     def _resolve_model_path(self, path_str: str) -> str:
+        base_name = os.path.basename(path_str)
         candidates = [
             path_str,
             os.path.join(os.getcwd(), path_str),
+            os.path.join(os.path.dirname(__file__), "reckonbot_edge_deployment", base_name),
+            os.path.join(os.path.dirname(__file__), "reckonbot_edge_deployment", "ReckonBot-V2.pt"),
+            os.path.join(os.path.dirname(__file__), base_name),
+            os.path.join(os.path.dirname(__file__), "ReckonBot-V2.pt"),
+            os.path.join(os.path.dirname(__file__), "..", "models", "reckonbot_edge_deployment", "ReckonBot-V2.pt"),
+            os.path.join(os.getcwd(), "ai-service", "app", "models", "reckonbot_edge_deployment", "ReckonBot-V2.pt"),
+            os.path.join(os.getcwd(), "app", "models", "reckonbot_edge_deployment", "ReckonBot-V2.pt"),
+            # Backward-compatibility fallbacks
             os.path.join(os.path.dirname(__file__), "ReckonBot.pt"),
             os.path.join(os.path.dirname(__file__), "..", "models", "ReckonBot.pt"),
             os.path.join(os.getcwd(), "ai-service", "app", "models", "ReckonBot.pt"),

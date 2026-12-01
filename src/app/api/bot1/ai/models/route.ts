@@ -21,7 +21,7 @@ export async function GET() {
     models: [
       {
         id: 'reckonbot-yolov8s-v2',
-        name: 'ReckonBot.pt',
+        name: 'ReckonBot-V2.pt',
         version: '2.0.0',
         architecture: 'YOLOv8s',
         classes: ['female', 'male', 'table', 'door', 'box', 'damaged_box'],
@@ -35,7 +35,7 @@ export async function GET() {
     ],
     activeModel: {
       id: 'reckonbot-yolov8s-v2',
-      name: 'ReckonBot.pt',
+      name: 'ReckonBot-V2.pt',
       version: '2.0.0',
     },
     timestamp: new Date().toISOString(),

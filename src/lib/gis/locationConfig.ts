@@ -21,13 +21,13 @@ export interface DefaultLocationDef {
 }
 
 export const DEFAULT_LOCATION: DefaultLocationDef = {
-  lat: 11.274361,
-  lng: 77.607455,
-  latitude: 11.274361,
-  longitude: 77.607455,
+  lat: 11.27433137163663,
+  lng: 77.60776507670889,
+  latitude: 11.27433137163663,
+  longitude: 77.60776507670889,
   altitude: 260.0,
-  name: 'Kongu Engineering College – EEE & EIE Department',
-  address: 'Kumaran Nagar, Vadamugam Vellode, Tamil Nadu 638060',
+  name: 'KEC EEE & EIE Department',
+  address: 'Kongu Engineering College, Perundurai, Erode, Tamil Nadu 638060',
   plusCode: '7JF5+M3V',
 };
 

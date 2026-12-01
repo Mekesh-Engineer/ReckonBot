@@ -9,10 +9,10 @@
 export type ControlMode = 'AUTOMATIC' | 'MANUAL';
 
 /** Origin source issuing the movement command */
-export type ControlSource = 'AI' | 'BLUETOOTH' | 'SYSTEM';
+export type ControlSource = 'AI' | 'WIFI' | 'BLUETOOTH' | 'SYSTEM';
 
 /** Type of controller currently holding authoritative execution rights */
-export type ActiveControllerType = 'AI_AUTOPILOT' | 'BLUETOOTH_CONTROLLER' | 'NONE';
+export type ActiveControllerType = 'AI_AUTOPILOT' | 'WIFI_CONTROLLER' | 'BLUETOOTH_CONTROLLER' | 'NONE';
 
 /** All valid motor and actuator control verbs */
 export type ControlCommand =

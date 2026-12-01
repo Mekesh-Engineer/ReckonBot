@@ -15,7 +15,7 @@ def draw_tactical_annotations(
     detections: List[DetectionObject],
     fps: float = 0.0,
     latency_ms: float = 0.0,
-    model_name: str = "ReckonBot.pt",
+    model_name: str = "ReckonBot-V2.pt",
     hazard_state: str = "NOMINAL",
 ) -> np.ndarray:
     """
